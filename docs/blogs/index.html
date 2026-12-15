@@ -14,11 +14,12 @@
 <body>
 <header class="site-header">
   <div class="bar">
-    <a class="wordmark" href="../">Third Place Notes</a>
+    <a class="wordmark" href="../"><span class="logo">3</span>Third Place Notes</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="site-nav" aria-label="Main">
       <a href="../">Home</a>
       <div class="dropdown">
-        <a href="../blogs/" class="active">Blogs</a>
+        <a href="../blogs/" class="active">Blogs <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <div class="dropdown-menu"><a href="../blogs/analysis/">Analysis</a><a href="../blogs/model-un/">Model UN</a></div>
       </div>
       <a href="../political-provenance/">Political Provenance</a>
@@ -26,21 +27,32 @@
   </div>
 </header>
 <main>
-<section class="hero small"><h1>Blogs</h1></section>
-<div class="page"><div class="cards"><article class="card section-card">
-  <h3><a href="../blogs/analysis/">Analysis</a></h3>
-  <p>Essays on politics, history, economics, and sociology: how institutions and communities work, and how they got that way.</p>
-</article><article class="card section-card">
-  <h3><a href="../blogs/model-un/">Model UN</a></h3>
-  <p>Research and position papers from my Model UN work, each on one issue and how my assigned delegation approached it.</p>
-</article><article class="card section-card">
-  <h3><a href="../political-provenance/">Political Provenance</a></h3>
-  <p>Profiles of how political figures rose to power, and what their paths say about the country they shaped. Events, not sides.</p>
-</article></div></div>
+<section class="banner" style="background-image:url('../assets/img/banner-blogs.svg')">
+  <h1>Blogs</h1>
+</section><div class="page sections"><a class="section-row" href="../blogs/analysis/">
+  <img class="tile" src="../assets/img/icon-analysis.svg" alt="">
+  <div class="section-text">
+    <p class="label">Analysis Blogs</p>
+    <p class="blurb">Writing on things like politics, history, economics, sociology, and more. Essays on the way people live together. Writing on how institutions, economies, and communities work, and how they got that way.</p>
+  </div>
+</a><a class="section-row flip" href="../blogs/model-un/">
+  <img class="tile" src="../assets/img/icon-model-un.svg" alt="">
+  <div class="section-text">
+    <p class="label">Model UN Blogs</p>
+    <p class="blurb">Research and position papers from my Model UN work. Each post digs into specific issues, and lays out how my assigned delegation approached it.</p>
+  </div>
+</a><a class="section-row" href="../political-provenance/">
+  <img class="tile" src="../assets/img/icon-political-provenance.svg" alt="">
+  <div class="section-text">
+    <p class="label">Political Provenance Blogs</p>
+    <p class="blurb">How political figures rose to power, from their starting point to the top, and what their paths show about the country they helped shape. Each profile explains what happened without taking a side.</p><p class="note">A separate series, a section for someone looking for “how did this person get here?”</p>
+  </div>
+</a></div>
 </main>
 <footer class="site-footer">
   <p>Third Place Notes &middot; written by Howl Provenance</p>
   <p><a href="mailto:Howlprovenence@gmail.com">Howlprovenence@gmail.com</a></p>
 </footer>
+<script src="../assets/site.js"></script>
 </body>
 </html>

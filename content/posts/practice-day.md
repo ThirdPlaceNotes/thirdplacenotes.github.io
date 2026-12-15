@@ -5,6 +5,7 @@ date_display: November 5th, 2026
 section: model-un
 summary: Our club's speech-only mock committees before the December competition: the hooks, what went well, and what still needs work.
 pdf: practice-day.pdf
+order: 2
 status: published
 ---
 

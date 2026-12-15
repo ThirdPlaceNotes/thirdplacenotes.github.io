@@ -14,11 +14,12 @@
 <body>
 <header class="site-header">
   <div class="bar">
-    <a class="wordmark" href="../../">Third Place Notes</a>
+    <a class="wordmark" href="../../"><span class="logo">3</span>Third Place Notes</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="site-nav" aria-label="Main">
       <a href="../../">Home</a>
       <div class="dropdown">
-        <a href="../../blogs/" class="active">Blogs</a>
+        <a href="../../blogs/" class="active">Blogs <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <div class="dropdown-menu"><a href="../../blogs/analysis/" class="active">Analysis</a><a href="../../blogs/model-un/">Model UN</a></div>
       </div>
       <a href="../../political-provenance/">Political Provenance</a>
@@ -26,8 +27,10 @@
   </div>
 </header>
 <main>
-<article class="essay">
-<p class="crumb"><a href="../../blogs/analysis/">Analysis</a></p>
+<section class="banner short" style="background-image:url('../../assets/img/banner-analysis.svg')">
+  <h1>Analysis</h1>
+</section><article class="essay">
+<p class="crumb"><a href="../../blogs/analysis/">&larr; Analysis</a></p>
 <h1 class="essay-title">The Future of the Democratic Party: <br class="wide">Takeover, Split, or Replacement?</h1>
 <p class="byline">By Howl Provenance</p>
 <p class="date">November 2, 2026</p>
@@ -136,5 +139,6 @@
   <p>Third Place Notes &middot; written by Howl Provenance</p>
   <p><a href="mailto:Howlprovenence@gmail.com">Howlprovenence@gmail.com</a></p>
 </footer>
+<script src="../../assets/site.js"></script>
 </body>
 </html>

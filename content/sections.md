@@ -1,3 +1,3 @@
-analysis | Analysis | /blogs/analysis/ | Essays on politics, history, economics, and sociology: how institutions and communities work, and how they got that way.
-model-un | Model UN | /blogs/model-un/ | Research and position papers from my Model UN work, each on one issue and how my assigned delegation approached it.
-political-provenance | Political Provenance | /political-provenance/ | Profiles of how political figures rose to power, and what their paths say about the country they shaped. Events, not sides.
+analysis | Analysis | /blogs/analysis/ | Writing on things like politics, history, economics, sociology, and more. Essays on the way people live together. Writing on how institutions, economies, and communities work, and how they got that way.
+model-un | Model UN | /blogs/model-un/ | Research and position papers from my Model UN work. Each post digs into specific issues, and lays out how my assigned delegation approached it.
+political-provenance | Political Provenance | /political-provenance/ | How political figures rose to power, from their starting point to the top, and what their paths show about the country they helped shape. Each profile explains what happened without taking a side. | A separate series, a section for someone looking for “how did this person get here?”

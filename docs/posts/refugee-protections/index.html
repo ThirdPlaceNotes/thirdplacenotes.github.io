@@ -14,11 +14,12 @@
 <body>
 <header class="site-header">
   <div class="bar">
-    <a class="wordmark" href="../../">Third Place Notes</a>
+    <a class="wordmark" href="../../"><span class="logo">3</span>Third Place Notes</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="site-nav" aria-label="Main">
       <a href="../../">Home</a>
       <div class="dropdown">
-        <a href="../../blogs/" class="active">Blogs</a>
+        <a href="../../blogs/" class="active">Blogs <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <div class="dropdown-menu"><a href="../../blogs/analysis/">Analysis</a><a href="../../blogs/model-un/" class="active">Model UN</a></div>
       </div>
       <a href="../../political-provenance/">Political Provenance</a>
@@ -26,8 +27,10 @@
   </div>
 </header>
 <main>
-<article class="essay">
-<p class="crumb"><a href="../../blogs/model-un/">Model UN</a></p>
+<section class="banner short" style="background-image:url('../../assets/img/banner-model-un.svg')">
+  <h1>Model UN</h1>
+</section><article class="essay">
+<p class="crumb"><a href="../../blogs/model-un/">&larr; Model UN</a></p>
 <h1 class="essay-title">Strengthening Legal Protections for <br class="wide">Refugees and Asylum Seekers</h1>
 <p class="byline">By Howl Provenance</p>
 <p class="date">October 21, 2026</p>
@@ -85,5 +88,6 @@
   <p>Third Place Notes &middot; written by Howl Provenance</p>
   <p><a href="mailto:Howlprovenence@gmail.com">Howlprovenence@gmail.com</a></p>
 </footer>
+<script src="../../assets/site.js"></script>
 </body>
 </html>

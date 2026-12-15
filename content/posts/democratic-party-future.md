@@ -5,6 +5,8 @@ date_display: November 2, 2026
 section: analysis
 summary: The fight between establishment Democrats and progressives, and four ways it could play out.
 pdf: democratic-party-future.pdf
+images: democratic-party-future-1.jpg, democratic-party-future-2.jpg
+order: 1
 status: published
 ---
 

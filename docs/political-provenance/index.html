@@ -14,11 +14,12 @@
 <body>
 <header class="site-header">
   <div class="bar">
-    <a class="wordmark" href="../">Third Place Notes</a>
+    <a class="wordmark" href="../"><span class="logo">3</span>Third Place Notes</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="site-nav" aria-label="Main">
       <a href="../">Home</a>
       <div class="dropdown">
-        <a href="../blogs/" class="">Blogs</a>
+        <a href="../blogs/" class="">Blogs <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <div class="dropdown-menu"><a href="../blogs/analysis/">Analysis</a><a href="../blogs/model-un/">Model UN</a></div>
       </div>
       <a href="../political-provenance/" class="active">Political Provenance</a>
@@ -26,12 +27,14 @@
   </div>
 </header>
 <main>
-<section class="hero small"><h1>Political Provenance</h1><p class="tagline">Profiles of how political figures rose to power, and what their paths say about the country they shaped. Events, not sides.</p></section>
-<div class="page"><div class="cards list"><p class="empty">The first posts in this section are on the way.</p></div></div>
+<section class="banner" style="background-image:url('../assets/img/banner-political-provenance.svg')">
+  <h1>Political Provenance</h1>
+</section><div class="page listing"><p class="empty">The first posts in this section are on the way.</p></div>
 </main>
 <footer class="site-footer">
   <p>Third Place Notes &middot; written by Howl Provenance</p>
   <p><a href="mailto:Howlprovenence@gmail.com">Howlprovenence@gmail.com</a></p>
 </footer>
+<script src="../assets/site.js"></script>
 </body>
 </html>

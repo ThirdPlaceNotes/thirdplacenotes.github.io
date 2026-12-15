@@ -5,6 +5,7 @@ date_display: October 21, 2026
 section: model-un
 summary: Representing Mexico on how international law could better protect refugees while sharing the burden more fairly, and how our committee's FEETT Plan passed.
 pdf: refugee-protections.pdf
+order: 1
 status: published
 ---
 

@@ -16,6 +16,9 @@ content/drafts/ (never committed: see .gitignore), with their PDFs beside them. 
     section: analysis            (analysis, model-un, or political-provenance)
     summary: One or two sentences shown on the listing pages.
     pdf: my-post.pdf             (optional; assets/pdf/ when published)
+    images: a.jpg, b.jpg         (optional; carousel on the listing page, assets/img/)
+
+Optional "Key Takeaways" text for the listing page goes in content/takeaways/<slug>.md.
     status: draft                (draft = hidden; published = live)
     ---
 
@@ -51,9 +54,16 @@ def read_post(path):
 def read_sections():
     sections = []
     for line in (CONTENT / "sections.md").read_text(encoding="utf-8").strip().splitlines():
-        key, name, url, blurb = [p.strip() for p in line.split("|")]
-        sections.append(dict(key=key, name=name, url=url, blurb=blurb))
+        parts = [p.strip() for p in line.split("|")]
+        key, name, url, blurb = parts[:4]
+        note = parts[4] if len(parts) > 4 else ""
+        sections.append(dict(key=key, name=name, url=url, blurb=blurb, note=note))
     return sections
+
+
+def read_takeaways(slug):
+    f = CONTENT / "takeaways" / f"{slug}.md"
+    return render_markdown(f.read_text(encoding="utf-8")) if f.exists() else ""
 
 
 URL_RE = re.compile(r"(?<![\w/\"'>])((?:https?://)?(?:[a-z0-9-]+\.)+[a-z]{2,}/[^\s<]*[^\s<.,;)])", re.I)
@@ -89,6 +99,13 @@ def plain_title(title):
     return " ".join(p.strip() for p in title.split("|"))
 
 
+def banner(rel, name, title, tall=True):
+    cls = "banner" if tall else "banner short"
+    return f"""<section class="{cls}" style="background-image:url('{rel}assets/img/banner-{name}.svg')">
+  <h1>{title}</h1>
+</section>"""
+
+
 def page(rel, title, body, sections, active="", description=""):
     """Wrap body in the site shell. rel is the path prefix back to the site root."""
     def nav_link(url, name, key):
@@ -98,7 +115,7 @@ def page(rel, title, body, sections, active="", description=""):
     blog_sections = [s for s in sections if s["key"] != "political-provenance"]
     dropdown = "".join(nav_link(s["url"], s["name"], s["key"]) for s in blog_sections)
     pp = next(s for s in sections if s["key"] == "political-provenance")
-    blogs_active = ' active' if active in ("blogs",) or active in [s["key"] for s in blog_sections] else ""
+    blogs_active = "active" if active == "blogs" or active in [s["key"] for s in blog_sections] else ""
     desc = html.escape(description or f"{SITE_NAME}, essays and notes by {AUTHOR}.", quote=True)
     full_title = f"{html.escape(title)} | {SITE_NAME}" if title != SITE_NAME else SITE_NAME
     return f"""<!DOCTYPE html>
@@ -117,11 +134,12 @@ def page(rel, title, body, sections, active="", description=""):
 <body>
 <header class="site-header">
   <div class="bar">
-    <a class="wordmark" href="{rel}">{SITE_NAME}</a>
+    <a class="wordmark" href="{rel}"><span class="logo">3</span>{SITE_NAME}</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav class="site-nav" aria-label="Main">
       {nav_link("/", "Home", "home")}
       <div class="dropdown">
-        <a href="{rel}blogs/" class="{blogs_active.strip()}">Blogs</a>
+        <a href="{rel}blogs/" class="{blogs_active}">Blogs <svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
         <div class="dropdown-menu">{dropdown}</div>
       </div>
       {nav_link(pp["url"], pp["name"], pp["key"])}
@@ -135,18 +153,42 @@ def page(rel, title, body, sections, active="", description=""):
   <p>{SITE_NAME} &middot; written by {AUTHOR}</p>
   <p><a href="mailto:Howlprovenence@gmail.com">Howlprovenence@gmail.com</a></p>
 </footer>
+<script src="{rel}assets/site.js"></script>
 </body>
 </html>
 """
 
 
-def post_card(rel, p, sections):
-    sec = next((s for s in sections if s["key"] == p["section"]), None)
-    label = f'<span class="card-section">{sec["name"]}</span> &middot; ' if sec else ""
-    return f"""<article class="card">
-  <p class="card-meta">{label}{html.escape(p['date_display'])}</p>
-  <h3><a href="{rel}posts/{p['slug']}/">{html.escape(plain_title(p['title']))}</a></h3>
-  <p>{html.escape(p.get('summary', ''))}</p>
+def carousel(rel, p):
+    imgs = [i.strip() for i in p.get("images", "").split(",") if i.strip()]
+    if not imgs:
+        return ""
+    slides = "".join(f'<div class="slide"><img src="{rel}assets/img/{html.escape(i)}" alt="" loading="lazy"></div>' for i in imgs)
+    if len(imgs) == 1:
+        return f'<div class="carousel single"><div class="track">{slides}</div></div>'
+    dots = "".join(f'<button class="dot{" on" if n == 0 else ""}" aria-label="Image {n + 1}"></button>' for n in range(len(imgs)))
+    return f"""<div class="carousel">
+  <div class="track">{slides}</div>
+  <button class="arrow prev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+  <button class="arrow next" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+  <div class="dots">{dots}</div>
+</div>"""
+
+
+def post_row(rel, p):
+    take = read_takeaways(p["slug"])
+    if not take and p.get("summary"):
+        take = f"<p>{html.escape(p['summary'])}</p>"
+    pics = carousel(rel, p)
+    return f"""<article class="post-row{'' if pics else ' no-pics'}">
+  <div class="post-head">
+    <div class="post-title">
+      <h2>{html.escape(plain_title(p['title']))}</h2>
+      <a class="read-btn" href="{rel}posts/{p['slug']}/">Read Here</a>
+    </div>
+    {pics}
+  </div>
+  <div class="takeaways"><p class="kt">Key Takeaways:</p>{take}</div>
 </article>"""
 
 
@@ -164,6 +206,8 @@ def build(out_dir, include_drafts=False):
         posts += [read_post(p) for p in sorted(drafts_dir.glob("*.md"))] if drafts_dir.exists() else []
     live = [p for p in posts if p["status"] == "published" or (include_drafts and p["status"] == "draft")]
     live.sort(key=lambda p: p["date"], reverse=True)
+    # An optional "order:" number pins a post's place on its section page.
+    live.sort(key=lambda p: int(p.get("order") or 999))
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -172,7 +216,8 @@ def build(out_dir, include_drafts=False):
     if include_drafts and (CONTENT / "drafts").exists():
         for f in (CONTENT / "drafts").glob("*.pdf"):
             shutil.copy(f, out_dir / "assets" / "pdf" / f.name)
-    # Only ship PDFs that belong to live posts.
+        for f in (CONTENT / "drafts").glob("*.jpg"):
+            shutil.copy(f, out_dir / "assets" / "img" / f.name)
     keep = {p.get("pdf") for p in live if p.get("pdf")}
     for f in (out_dir / "assets" / "pdf").glob("*"):
         if f.name not in keep:
@@ -180,28 +225,22 @@ def build(out_dir, include_drafts=False):
 
     # Home
     about = render_markdown((CONTENT / "pages" / "home.md").read_text(encoding="utf-8"))
-    recent = "".join(post_card("", p, sections) for p in live[:3])
-    home = f"""<section class="hero">
-  <h1>{SITE_NAME}</h1>
-  <p class="tagline">Questions, research, and observations from the third place, by {AUTHOR}.</p>
-</section>
-<div class="page prose home">
-{about}
-</div>
-<section class="page recent">
-  <h2>Recent writing</h2>
-  <div class="cards">{recent}</div>
-</section>"""
+    home = banner("", "home", SITE_NAME) + f'<div class="page prose home">{about}</div>'
     write(out_dir, "index.html", page("", SITE_NAME, home, sections, "home"))
 
-    # Blogs index
-    cards = "".join(
-        f"""<article class="card section-card">
-  <h3><a href="../{s['url'].lstrip('/')}">{s['name']}</a></h3>
-  <p>{html.escape(s['blurb'])}</p>
-</article>""" for s in sections)
-    blogs = f"""<section class="hero small"><h1>Blogs</h1></section>
-<div class="page"><div class="cards">{cards}</div></div>"""
+    # Blogs index: alternating icon tiles, label bars, gold rules
+    rows = ""
+    for i, s in enumerate(sections):
+        flip = " flip" if i % 2 else ""
+        note = f'<p class="note">{html.escape(s["note"])}</p>' if s["note"] else ""
+        rows += f"""<a class="section-row{flip}" href="../{s['url'].lstrip('/')}">
+  <img class="tile" src="../assets/img/icon-{s['key']}.svg" alt="">
+  <div class="section-text">
+    <p class="label">{s['name']} Blogs</p>
+    <p class="blurb">{html.escape(s['blurb'])}</p>{note}
+  </div>
+</a>"""
+    blogs = banner("../", "blogs", "Blogs") + f'<div class="page sections">{rows}</div>'
     write(out_dir, "blogs/index.html", page("../", "Blogs", blogs, sections, "blogs"))
 
     # Section listings
@@ -209,10 +248,9 @@ def build(out_dir, include_drafts=False):
         depth = s["url"].strip("/").count("/") + 1
         rel = "../" * depth
         items = [p for p in live if p["section"] == s["key"]]
-        listing = "".join(post_card(rel, p, sections) for p in items) or \
+        listing = "".join(post_row(rel, p) for p in items) or \
             '<p class="empty">The first posts in this section are on the way.</p>'
-        body = f"""<section class="hero small"><h1>{s['name']}</h1><p class="tagline">{html.escape(s['blurb'])}</p></section>
-<div class="page"><div class="cards list">{listing}</div></div>"""
+        body = banner(rel, s["key"], s["name"]) + f'<div class="page listing">{listing}</div>'
         write(out_dir, s["url"].strip("/") + "/index.html", page(rel, s["name"], body, sections, s["key"]))
 
     # Posts
@@ -223,8 +261,8 @@ def build(out_dir, include_drafts=False):
         if p.get("pdf"):
             pdf = f'<p class="download"><a href="{rel}assets/pdf/{p["pdf"]}" download>Download PDF</a></p>'
         draft = '<p class="draft-banner">Draft preview: not published yet</p>' if p["status"] == "draft" else ""
-        crumb = f'<p class="crumb"><a href="{rel}{sec["url"].lstrip("/")}">{sec["name"]}</a></p>' if sec else ""
-        body = f"""<article class="essay">
+        crumb = f'<p class="crumb"><a href="{rel}{sec["url"].lstrip("/")}">&larr; {sec["name"]}</a></p>' if sec else ""
+        body = banner(rel, p["section"], sec["name"] if sec else "", tall=False) + f"""<article class="essay">
 {draft}{crumb}
 <h1 class="essay-title">{title_html(p['title'])}</h1>
 <p class="byline">By {AUTHOR}</p>
@@ -239,7 +277,7 @@ def build(out_dir, include_drafts=False):
 
     write(out_dir, ".nojekyll", "")
     write(out_dir, "404.html", page("/", "Page not found",
-          '<section class="hero small"><h1>Page not found</h1><p class="tagline"><a href="/">Back to the home page</a></p></section>',
+          banner("/", "home", "Page not found") + '<div class="page prose"><p><a href="/">Back to the home page</a></p></div>',
           sections))
     if include_drafts:
         explicit_index_links(out_dir)
