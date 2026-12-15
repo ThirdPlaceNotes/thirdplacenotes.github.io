@@ -3,9 +3,8 @@ title: The Future of the Democratic Party: | Takeover, Split, or Replacement?
 date: 2026-11-02
 date_display: November 2, 2026
 section: analysis
-summary: The fight between establishment Democrats and progressives, and four ways it could play out.
+summary: The fight between establishment Democrats and progressives after the 2026 primaries, and four ways it could play out: takeover, split, replacement, or an uneasy coalition.
 pdf: democratic-party-future.pdf
-images: democratic-party-future-1.jpg, democratic-party-future-2.jpg
 order: 1
 status: published
 ---

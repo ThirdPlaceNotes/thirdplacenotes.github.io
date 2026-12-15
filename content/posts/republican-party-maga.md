@@ -5,7 +5,6 @@ date_display: November 8, 2026
 section: analysis
 summary: How decades of base distrust, outsider-friendly primaries, and issue gaps left the GOP open to a takeover, from Goldwater to the 2026 midterms.
 pdf: republican-party-maga.pdf
-images: republican-party-maga-1.jpg, republican-party-maga-2.jpg
 order: 2
 status: published
 ---

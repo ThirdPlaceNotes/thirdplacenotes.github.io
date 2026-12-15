@@ -65,7 +65,7 @@ open('banner-home.svg','w').write(base(fan(H_d,H_s)+fan(mirror_pts(H_d),mirror_p
 # icons: navy rounded tile, cream line art, gold dot
 def tile(inner):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="26" fill="#13203f"/><g stroke="#f3ecdc" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">{inner}</g></svg>'''
-doc='<path d="M50 38 H118 a8 8 0 0 1 8 8 V160 a8 8 0 0 1 -8 8 H50 a8 8 0 0 1 -8 -8 V46 a8 8 0 0 1 8 -8Z"/><path d="M62 66 H106 M62 88 H106 M62 110 H96 M62 132 H84"/><path d="M160 72 L174 82 L128 154 L112 162 L114 144Z"/><path d="M154 82 L168 92"/></g><circle cx="98" cy="132" r="8" fill="#d6b24a"/><g>'
+doc='<path d="M40 36 H104 a8 8 0 0 1 8 8 V156 a8 8 0 0 1 -8 8 H40 a8 8 0 0 1 -8 -8 V44 a8 8 0 0 1 8 -8Z"/><path d="M52 64 H92 M52 86 H92 M52 108 H84 M52 130 H72"/><path d="M146 46 L162 46 L162 142 L154 160 L146 142Z"/><path d="M146 62 H162"/></g><circle cx="86" cy="130" r="8" fill="#d6b24a"/><g>'
 globe='<circle cx="100" cy="88" r="52"/><ellipse cx="100" cy="88" rx="24" ry="52"/><path d="M48 88 H152 M56 62 H144 M56 114 H144"/><path d="M100 140 V164 M72 166 H128"/></g><circle cx="130" cy="58" r="9" fill="#d6b24a"/><g>'
 stairs='<path d="M44 160 H156 V70 H130 V96 H104 V120 H78 V144 H52"/><path d="M44 160 V150"/></g><circle cx="58" cy="128" r="9" fill="#d6b24a"/><g fill="none" stroke="#f3ecdc" stroke-width="6" stroke-linejoin="round">'+star(140,40,20,"none").replace('fill="none"','')+'</g><g>'
 open('icon-analysis.svg','w').write(tile(doc))

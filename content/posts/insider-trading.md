@@ -5,7 +5,6 @@ date_display: October 9th, 2026
 section: analysis
 summary: What insider trading law covers, how the STOCK Act applies it to Congress, the Chris Collins case, and my AP Gov mock Congress speech.
 pdf: insider-trading.pdf
-images: insider-trading-1.jpg, insider-trading-2.jpg
 order: 3
 status: published
 ---

@@ -18,7 +18,7 @@ content/drafts/ (never committed: see .gitignore), with their PDFs beside them. 
     pdf: my-post.pdf             (optional; assets/pdf/ when published)
     images: a.jpg, b.jpg         (optional; carousel on the listing page, assets/img/)
 
-Optional "Key Takeaways" text for the listing page goes in content/takeaways/<slug>.md.
+The listing page shows the summary under "Key Takeaways". A longer one can go in content/takeaways/<slug>.md.
     status: draft                (draft = hidden; published = live)
     ---
 
