@@ -14,7 +14,7 @@ def lines_of(path):
                 txt = "".join(s["text"] for s in spans).replace("​", "")
                 if not txt.strip():
                     continue
-                if all(s["size"] < 11.5 for s in spans):
+                if all(s["size"] < 10 or s["font"].startswith("Calibri") for s in spans):
                     continue
                 out.append(dict(p=pno, x=l["bbox"][0], y=l["bbox"][1], x1=l["bbox"][2],
                                 size=max(s["size"] for s in spans), spans=spans, text=txt))
@@ -56,7 +56,15 @@ def convert(path):
         cur = None
     def join(a, b):
         if not a: return b
-        return a + b if not a.endswith(" ") and a.endswith(("-", "/")) and in_works else (a if a.endswith(" ") else a + ("" if in_works else " ")) + b
+        if a.endswith(" "): return a + b
+        if in_works:
+            last = a.split()[-1] if a.split() else ""
+            # a URL broken across lines joins with no space
+            if ("/" in last or last.startswith("www.")) and not last.endswith((".", ",")):
+                return a + b
+            if last.endswith("-") and "/" in last:
+                return a + b
+        return a + " " + b
     for ln in L:
         txt = ln["text"].strip()
         if ln["size"] > 20:

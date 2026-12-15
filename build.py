@@ -78,7 +78,7 @@ def link_urls(fragment):
 
 
 def render_markdown(text):
-    return markdown.markdown(text, extensions=["attr_list", "sane_lists"], output_format="html5")
+    return markdown.markdown(text, extensions=["attr_list", "sane_lists", "tables"], output_format="html5")
 
 
 def render_post_body(body):

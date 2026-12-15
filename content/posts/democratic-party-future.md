@@ -118,15 +118,12 @@ The coalition also carried a contradiction. It depended on Southern Democrats wh
 
 Tomorrow's midterm elections are the first test of whether primary wins carry over to general elections. Each result would push the outcomes above in a different direction:
 
-If this happens It points toward
-
-Progressive nominees win competitive races Outcome One: takeover from inside
-
-Progressive nominees lose winnable races and the party's leaders blame them Outcome Two or Four: rising tension, possibly a split
-
-Wins and losses are mixed, and both wings claim credit Outcome Four: uneasy coalition
-
-Large losses tied to one divisive issue The early conditions for Outcome Three
+| If this happens | It points toward |
+|---|---|
+| Progressive nominees win competitive races | Outcome One: takeover from inside |
+| Progressive nominees lose winnable races and the party's leaders blame them | Outcome Two or Four: rising tension, possibly a split |
+| Wins and losses are mixed, and both wings claim credit | Outcome Four: uneasy coalition |
+| Large losses tied to one divisive issue | The early conditions for Outcome Three |
 
 One election will not settle this. The 2028 primary field matters too. Names often mentioned include Alexandria Ocasio-Cortez, Gavin Newsom, Pete Buttigieg, Jon Ossoff, and Abdul El-Sayed. Whether the nominee comes from the insurgent wing, the establishment wing, or neither will show where power sits.
 
