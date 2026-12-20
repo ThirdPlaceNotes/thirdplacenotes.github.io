@@ -1,7 +1,7 @@
 ---
 title: Bernie Sanders: | The Long Way In
-date: 2026-12-07
-date_display: December 7, 2026
+date: 2026-12-03
+date_display: December 3, 2026
 section: political-provenance
 summary: How a Vermont independent spent decades outside the Democratic Party before reshaping it from the inside, and where his path crosses Trump's.
 pdf: sanders-long-way-in.pdf
@@ -123,9 +123,9 @@ My argument has been that this path explains both what he achieved and what he d
 ## Works Cited {.works-cited}
 
 
-"1981 Burlington, Vermont Mayoral Election." *Wikipedia*, en.wikipedia.org/wiki/1981_Burlington,_Vermont_mayoral_election. Accessed 7 Dec. 2026.
+"1981 Burlington, Vermont Mayoral Election." *Wikipedia*, en.wikipedia.org/wiki/1981_Burlington,_Vermont_mayoral_election. Accessed 3 Dec. 2026.
 
-"2026 United States Senate Election in Michigan." *Wikipedia*, en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan. Accessed 7 Dec. 2026.
+"2026 United States Senate Election in Michigan." *Wikipedia*, en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Michigan. Accessed 3 Dec. 2026.
 
 "Bernie Sanders Suspends His Presidential Campaign." *NPR*, 8 Apr. 2020, npr.org/2020/04/08/814291136/bernie-sanders-is-suspending-his-presidential-campaign.
 
@@ -133,7 +133,7 @@ My argument has been that this path explains both what he achieved and what he d
 
 "Far-left Democrats Ran Worse than Moderates in 2026 Midterms." *CNN*, 6 Nov. 2026, cnn.com/2026/11/06/politics/far-left-democrats-midterm-election.
 
-"Fighting Oligarchy Tour." *Wikipedia*, en.wikipedia.org/wiki/Fighting_Oligarchy_tour. Accessed 7 Dec. 2026.
+"Fighting Oligarchy Tour." *Wikipedia*, en.wikipedia.org/wiki/Fighting_Oligarchy_tour. Accessed 3 Dec. 2026.
 
 Judis, John B. *The Populist Explosion: How the Great Recession Transformed American and European Politics*. Columbia Global Reports, 2016.
 

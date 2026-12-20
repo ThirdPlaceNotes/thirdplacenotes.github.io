@@ -1,11 +1,11 @@
 ---
 title: The Future of the Republican Party: | Inheritance, Correction, or Fracture?
-date: 2026-12-07
-date_display: December 7, 2026
+date: 2026-12-08
+date_display: December 8, 2026
 section: analysis
 summary: Whether Trump's hold on Republican primaries can pass to someone else after the 2026 midterms, and four ways the party's future could go: inheritance, correction, fracture, or the wilderness.
 pdf: republican-future.pdf
-order: 4
+order: 5
 status: published
 ---
 

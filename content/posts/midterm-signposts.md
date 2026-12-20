@@ -1,11 +1,11 @@
 ---
 title: After the 2026 Midterms: | Checking the Signposts
-date: 2026-12-15
-date_display: December 15, 2026
+date: 2026-12-13
+date_display: December 13, 2026
 section: analysis
 summary: Checking the signposts from my Democratic Party, MAGA, and insider trading posts against what the 2026 midterms actually showed, including the final Louisiana runoffs.
 pdf: midterm-signposts.pdf
-order: 5
+order: 6
 status: published
 ---
 

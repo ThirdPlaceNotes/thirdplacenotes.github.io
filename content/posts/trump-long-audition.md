@@ -1,7 +1,7 @@
 ---
 title: Donald Trump: | The Long Audition
-date: 2026-12-07
-date_display: December 7, 2026
+date: 2026-11-28
+date_display: November 28, 2026
 section: political-provenance
 summary: How forty years of fame, a drifting Republican electorate, and a crowded primary field came together, from Manhattan developer to two-term president.
 pdf: trump-long-audition.pdf

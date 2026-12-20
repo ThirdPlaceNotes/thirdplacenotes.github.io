@@ -1,11 +1,11 @@
 ---
 title: The Death of the Third Place: | Where Did Everybody Go?
-date: 2026-12-07
-date_display: December 7, 2026
+date: 2026-11-21
+date_display: November 21, 2026
 section: analysis
 summary: What third places are, why they matter for community and civic life, the evidence that they're disappearing, and whether online spaces can take their place.
 pdf: death-of-the-third-place.pdf
-order: 6
+order: 4
 status: published
 ---
 
