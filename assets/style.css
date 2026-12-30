@@ -174,3 +174,6 @@ img { max-width: 100%; display: block; }
 /* Soft shadow so titles stand out */
 .post-title h2, .essay-title, .prose h2 { text-shadow: 0 2px 4px rgba(17, 30, 62, .22); }
 .banner h1 { text-shadow: 0 3px 14px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .35); }
+
+/* Drawn figures inside essays */
+.essay-body p > img { width: 100%; height: auto; margin: 1.4rem 0 1rem; border: 1px solid #ece6d6; border-radius: 4px; }
